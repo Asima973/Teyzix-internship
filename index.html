@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember & Oak — Fine Dining</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══ LOADING SCREEN ═══ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-flame">
+      <span></span><span></span><span></span>
+    </div>
+    <p class="loader-text">Ember &amp; Oak</p>
+  </div>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">Ember <span>&amp;</span> Oak</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links" role="list">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#reservation" class="nav-cta">Reserve a Table</a></li>
+    </ul>
+    <!-- Dark mode toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <header id="hero" role="banner">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-grain"></div>
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">Est. 2019 · Fine Dining</p>
+      <h1 class="hero-title reveal">
+        Where Fire<br/><em>Meets Flavour</em>
+      </h1>
+      <p class="hero-subtitle reveal">Wood-fired cuisine crafted from locally sourced ingredients. Every plate, a story worth tasting.</p>
+      <div class="hero-actions reveal">
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="#reservation" class="btn btn-outline">Book a Table</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- ═══ ABOUT STRIP ═══ -->
+  <section id="about" class="about-strip" aria-labelledby="about-heading">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2 id="about-heading" class="section-title reveal">Our Story</h2>
+        <p class="reveal">Ember &amp; Oak was born from a simple belief: the best food starts with the best fire. Our open-flame kitchen uses sustainably sourced hardwoods to impart depth and character to every dish we craft.</p>
+        <p class="reveal">Nestled in the heart of the city, we blend rustic warmth with refined technique — a place where families celebrate, lovers linger, and food lovers return again and again.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat"><span class="stat-num">7</span><span class="stat-label">Years of Fire</span></div>
+        <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Menu Items</span></div>
+        <div class="stat"><span class="stat-num">12k</span><span class="stat-label">Happy Guests</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MENU ═══ -->
+  <main id="menu" class="menu-section" aria-labelledby="menu-heading">
+    <div class="container">
+      <p class="section-eyebrow reveal">Crafted with care</p>
+      <h2 id="menu-heading" class="section-title reveal">Our Menu</h2>
+
+      <!-- Category Tabs -->
+      <div class="menu-tabs reveal" role="tablist" aria-label="Menu categories">
+        <button class="tab active" data-tab="starters" role="tab" aria-selected="true" aria-controls="panel-starters">🔥 Starters</button>
+        <button class="tab" data-tab="mains" role="tab" aria-selected="false" aria-controls="panel-mains">🥩 Mains</button>
+        <button class="tab" data-tab="desserts" role="tab" aria-selected="false" aria-controls="panel-desserts">🍮 Desserts</button>
+      </div>
+
+      <!-- STARTERS -->
+      <div id="panel-starters" class="menu-grid tab-panel active" role="tabpanel" aria-labelledby="tab-starters">
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-badge">Chef's Pick</div>
+          <div class="card-icon" aria-hidden="true">🫙</div>
+          <div class="card-body">
+            <h3>Smoked Bone Marrow</h3>
+            <p>Roasted in the wood oven with sourdough toast, pickled shallots &amp; herb oil.</p>
+            <span class="card-price">$16</span>
+          </div>
+        </article>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-icon" aria-hidden="true">🥗</div>
+          <div class="card-body">
+            <h3>Ember Beet Salad</h3>
+            <p>Charred golden beets, whipped goat cheese, candied walnuts, citrus vinaigrette.</p>
+            <span class="card-price">$13</span>
+          </div>
+        </article>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-icon" aria-hidden="true">🍢</div>
+          <div class="card-body">
+            <h3>Grilled Octopus</h3>
+            <p>Smoky tentacles with chimichurri, fingerling potatoes and paprika aioli.</p>
+            <span class="card-price">$18</span>
+          </div>
+        </article>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-badge">Vegan</div>
+          <div class="card-icon" aria-hidden="true">🧅</div>
+          <div class="card-body">
+            <h3>Fire-Roasted Tomato Soup</h3>
+            <p>Slow-roasted heirloom tomatoes, basil oil, crispy shallots, oat cream.</p>
+            <span class="card-price">$11</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- MAINS -->
+      <div id="panel-mains" class="menu-grid tab-panel" role="tabpanel" aria-labelledby="tab-mains" hidden>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-badge">Signature</div>
+          <div class="card-icon" aria-hidden="true">🥩</div>
+          <div class="card-body">
+            <h3>Oak-Aged Ribeye</h3>
+            <p>28-day dry-aged 300g ribeye, truffle butter, charred broccolini, red wine jus.</p>
+            <span class="card-price">$52</span>
+          </div>
+        </article>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-icon" aria-hidden="true">🐟</div>
+          <div class="card-body">
+            <h3>Wood-Fired Salmon</h3>
+            <p>Cedar plank salmon, lemon-dill cream, roasted asparagus, caper beurre blanc.</p>
+            <span class="card-price">$34</span>
+          </div>
+        </article>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-badge">Vegan</div>
+          <div class="card-icon" aria-hidden="true">🌿</div>
+          <div class="card-body">
+            <h3>Cauliflower Steak</h3>
+            <p>Whole roasted cauliflower, miso glaze, pomegranate, pistachio dukkah, herb yogurt.</p>
+            <span class="card-price">$26</span>
+          </div>
+        </article>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-icon" aria-hidden="true">🍗</div>
+          <div class="card-body">
+            <h3>Spatchcock Chicken</h3>
+            <p>Half-chicken brined in citrus &amp; herbs, slow-flame roasted with burnt lemon salsa verde.</p>
+            <span class="card-price">$29</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- DESSERTS -->
+      <div id="panel-desserts" class="menu-grid tab-panel" role="tabpanel" aria-labelledby="tab-desserts" hidden>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-badge">Fan Favourite</div>
+          <div class="card-icon" aria-hidden="true">🍫</div>
+          <div class="card-body">
+            <h3>Molten Lava Cake</h3>
+            <p>Warm 70% dark chocolate fondant, salted caramel core, vanilla bean ice cream.</p>
+            <span class="card-price">$14</span>
+          </div>
+        </article>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-icon" aria-hidden="true">🍮</div>
+          <div class="card-body">
+            <h3>Smoked Crème Brûlée</h3>
+            <p>Classic custard infused with hickory smoke, torched sugar crust, seasonal berries.</p>
+            <span class="card-price">$12</span>
+          </div>
+        </article>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-badge">Vegan</div>
+          <div class="card-icon" aria-hidden="true">🍋</div>
+          <div class="card-body">
+            <h3>Burnt Citrus Tart</h3>
+            <p>Flambéed lemon curd in a buttery shell, candied zest, elderflower cream.</p>
+            <span class="card-price">$11</span>
+          </div>
+        </article>
+        <article class="menu-card reveal" tabindex="0">
+          <div class="card-icon" aria-hidden="true">🍨</div>
+          <div class="card-body">
+            <h3>Artisan Ice Cream</h3>
+            <p>Three scoops of house-churned ice cream: today's flavours listed at the bar.</p>
+            <span class="card-price">$9</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ LOCATION ═══ -->
+  <section id="location" class="location-section" aria-labelledby="location-heading">
+    <div class="container location-grid">
+      <div class="location-info reveal">
+        <p class="section-eyebrow">Come find us</p>
+        <h2 id="location-heading" class="section-title">Our Location</h2>
+        <div class="location-details">
+          <div class="loc-item">
+            <span class="loc-icon" aria-hidden="true">📍</span>
+            <div>
+              <strong>Address</strong>
+              <p>42 Firewood Lane, Heritage Quarter<br/>New York, NY 10001</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <span class="loc-icon" aria-hidden="true">🕐</span>
+            <div>
+              <strong>Hours</strong>
+              <p>Mon–Thu: 12pm – 10pm<br/>Fri–Sat: 12pm – 11:30pm<br/>Sunday: 11am – 9pm</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <span class="loc-icon" aria-hidden="true">📞</span>
+            <div>
+              <strong>Contact</strong>
+              <p><a href="tel:+12125550199">(212) 555-0199</a><br/><a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-container reveal" aria-label="Restaurant location map">
+        <!-- Embedded Google Map (Times Square, NYC as placeholder) -->
+        <iframe
+          title="Ember &amp; Oak restaurant location"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215209121522!2d-73.9878449245946!3d40.7579747713902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1714000000000!5m2!1sen!2sus"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ RESERVATION FORM ═══ -->
+  <section id="reservation" class="reservation-section" aria-labelledby="reservation-heading">
+    <div class="container">
+      <p class="section-eyebrow reveal">Reserve your seat</p>
+      <h2 id="reservation-heading" class="section-title reveal">Book a Table</h2>
+      <p class="section-sub reveal">We'll confirm your reservation within 2 hours. For parties over 8, please call us directly.</p>
+
+      <form id="reservationForm" class="res-form reveal" novalidate aria-label="Reservation form">
+        <div class="form-row">
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">Full Name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Jane Doe" autocomplete="name" required aria-required="true" aria-describedby="name-error" />
+            <span class="field-error" id="name-error" role="alert" aria-live="polite"></span>
+          </div>
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email" required aria-required="true" aria-describedby="email-error" />
+            <span class="field-error" id="email-error" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <!-- Date -->
+          <div class="form-group">
+            <label for="date">Preferred Date <span class="required" aria-hidden="true">*</span></label>
+            <input type="date" id="date" name="date" required aria-required="true" aria-describedby="date-error" />
+            <span class="field-error" id="date-error" role="alert" aria-live="polite"></span>
+          </div>
+          <!-- Time -->
+          <div class="form-group">
+            <label for="time">Preferred Time <span class="required" aria-hidden="true">*</span></label>
+            <select id="time" name="time" required aria-required="true" aria-describedby="time-error">
+              <option value="">Select a time</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">1:00 PM</option>
+              <option value="14:00">2:00 PM</option>
+              <option value="17:00">5:00 PM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="21:00">9:00 PM</option>
+            </select>
+            <span class="field-error" id="time-error" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div class="form-group full-width">
+          <label for="message">Special Requests / Notes</label>
+          <textarea id="message" name="message" rows="4" placeholder="Dietary requirements, occasion details, seating preferences…" aria-describedby="message-hint"></textarea>
+          <span class="field-hint" id="message-hint">Optional — let us know how to make your visit special.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+          <span class="btn-text">Confirm Reservation</span>
+          <span class="btn-loader" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <!-- Success Message -->
+      <div id="formSuccess" class="form-success" role="alert" aria-live="assertive" hidden>
+        <span class="success-icon" aria-hidden="true">✅</span>
+        <div>
+          <strong>Reservation Request Sent!</strong>
+          <p>Thank you! We'll confirm your table within 2 hours at the email you provided.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo">Ember &amp; Oak</p>
+        <p>Wood-fired dining since 2019.<br/>Made with passion, served with love.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Navigate</h3>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#reservation">Reservations</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>Follow Us</h3>
+        <ul>
+          <li><a href="#" aria-label="Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="Facebook">Facebook</a></li>
+          <li><a href="#" aria-label="TripAdvisor">TripAdvisor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Ember &amp; Oak. All rights reserved. | Built for Teyzix Core Internship — Task FS-1</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
